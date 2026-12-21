@@ -283,7 +283,6 @@ def train_models(data):
     parameters = {
         "model__criterion": [
             "squared_error",
-            "friedman_mse",
             "absolute_error"
         ],
 
@@ -291,7 +290,7 @@ def train_models(data):
     }
 
     # Adapter le nombre de folds aux observations disponibles
-    cv_folds = min(4, len(X_train))
+    cv_folds = min(3, len(X_train))
 
     if cv_folds < 2:
         raise ValueError(
@@ -304,7 +303,7 @@ def train_models(data):
         param_grid=parameters,
         cv=cv_folds,
         scoring="neg_mean_squared_error",
-        n_jobs=-1
+        n_jobs=1
     )
 
     search.fit(X_train, y_train)
